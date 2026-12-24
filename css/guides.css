@@ -9,6 +9,8 @@
 .a-title h1 { font-size: var(--t-3xl); font-weight: 800; line-height: 1.06; letter-spacing: -.024em; max-width: 15em; text-wrap: balance; }
 .a-title .lede { margin-block-start: var(--s-6); font-size: clamp(19px, 1.7vw, 22px); line-height: 1.62; color: var(--ink); max-width: 34em; text-wrap: pretty; overflow-wrap: anywhere; }
 .dateline { margin-block-start: var(--s-5); font-size: var(--t-xs); font-weight: 700; color: var(--ink-mute); }
+.title-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-block-start: var(--s-7); }
+.title-actions .btn { white-space: normal; text-align: center; }
 .a-title--hub h1 { max-width: none; }
 .a-title--hub .lede { color: var(--ink-soft); font-size: var(--t-lg); }
 

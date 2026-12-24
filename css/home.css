@@ -35,6 +35,8 @@ main > section > .wrap { position: relative; z-index: 2; }
 .badges a { display: block; border-radius: 10px; }
 .badges img { block-size: 52px; inline-size: auto; }
 .free-line { font-size: var(--t-xs); line-height: 1.35; color: var(--ink-soft); text-align: start; padding-inline-start: var(--s-2); }
+.badges .free-line a { display: inline; color: inherit; }
+.badges .free-line a:hover { color: var(--accent); }
 .avail { margin-block-start: var(--s-5); }
 .start__stage { position: relative; z-index: 2; margin-block-start: clamp(28px, 4vw, 48px); block-size: clamp(330px, 44vw, 560px); }
 .course-art { position: absolute; inset-inline: 0; inset-block-start: -40px; inline-size: 100%; block-size: calc(100% + 40px); z-index: 0; opacity: .7; }

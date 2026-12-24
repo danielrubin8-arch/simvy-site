@@ -94,6 +94,7 @@
 .plate--ext .plate__head h3 { font-size: var(--t-xl); font-weight: 400; }
 .plate--ext .plate__head h3 b { font-weight: 800; }
 .plate--ext .plate__n { font-size: clamp(44px, 4.6vw, 64px); }
+.plate__more { margin-block-start: var(--s-5); font-weight: 700; }
 .plate--ext .plate__desc { font-size: var(--t-base); }
 
 
