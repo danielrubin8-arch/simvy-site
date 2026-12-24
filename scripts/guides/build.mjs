@@ -53,7 +53,7 @@ const HEADER = `<body>
 <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')}catch(e){}})(document.documentElement)</script>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="/"><span class="brand__mark"><img src="/img/home-mark.svg" alt="Simvy" width="22" height="22"></span><img class="brand__word" src="/img/home-wordmark.svg" alt="" width="70" height="20"></a>
+  <a class="brand" href="/"><span class="brand__mark"><img src="/img/home-mark.svg" alt="Simvy" width="26" height="26"></span><img class="brand__word" src="/img/home-wordmark.svg" alt="" width="78" height="22"></a>
   <nav class="site-nav" aria-label="ניווט ראשי"><a href="/courses.html">קורסים</a><a href="/simulator.html">הסימולטור</a><a href="/pricing.html">תמחור</a><a href="/about.html">מי אנחנו</a><a class="site-nav__web" href="https://app.simvy.app/?ct=site-web-nav">לפתוח בדפדפן</a></nav>
   <a class="btn" href="#download">להורדה</a>
 </div></header>
@@ -75,25 +75,28 @@ const FOOTER = (current) => `<footer class="site-foot"><div class="wrap">
     <a href="https://legal.simvy.app/terms.html">תנאי שימוש</a>
     <a href="mailto:simvysupport@gmail.com">יצירת קשר</a>
   </nav>
-  Simvy היא אפליקציית חינוך פיננסי. התכנים אינם ייעוץ השקעות; המסחר באפליקציה מתבצע בכסף וירטואלי בלבד.
+  <p>Simvy היא אפליקציית חינוך פיננסי. התכנים אינם ייעוץ השקעות; המסחר באפליקציה מתבצע בכסף וירטואלי בלבד.</p>
 </div></footer>
+<script src="/js/site.js" defer></script>
 <script src="/js/guides.js" defer></script>
 </body>
 </html>
 `;
 
-const CLOSE = (ct) => `<section class="colophon a-close" id="download" data-sc-act="flow">
-  <div class="wrap colophon__grid">
-    <div>
-      <p class="colophon__line">שיעורים קצרים בעברית על שוק ההון, וסימולטור מסחר בכסף וירטואלי.</p>
-      <div class="colophon__links">
-        <a class="btn" href="https://apps.apple.com/il/app/id6797081307?pt=129081401&amp;ct=${ct}&amp;mt=8">להורדה מ-App Store</a>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.simvy.app&amp;referrer=utm_source%3Dsimvy-site%26utm_medium%3Dweb%26utm_campaign%3D${ct}">להורדה מ-Google Play</a>
-      </div>
-      <p class="fine"><em>Simvy היא אפליקציית חינוך פיננסי. התכנים אינם ייעוץ השקעות ואינם תחליף לייעוץ אישי בידי בעל רישיון; המסחר באפליקציה מתבצע בכסף וירטואלי בלבד.</em></p>
+// איור מלא רוחב מתוך /img/w (שלושה גדלים). הגדלים האמיתיים נדרשים כדי שהדף לא יקפוץ בזמן הטעינה.
+const ART = { robot: [2950, 1679], tent: [2950, 1701], road: [2900, 1619], net: [2900, 1672], city: [2950, 1647], bridge: [2900, 1672], stairs: [2950, 1701], news: [3700, 2065] };
+const pic = (n, { cls = '', pos = '', first = false } = {}) => `<img${cls ? ` class="${cls}"` : ''} src="/img/w/${n}-2000.webp" srcset="/img/w/${n}-1280.webp 1280w, /img/w/${n}-2000.webp 2000w, /img/w/${n}.webp ${ART[n][0]}w" sizes="(max-width: 820px) 136vw, 104vw" width="${ART[n][0]}" height="${ART[n][1]}" alt=""${pos ? ` style="object-position:${pos}"` : ''}${first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+
+const CLOSE = (ct) => `<section class="wf" id="download">
+  <div class="wrap"><div class="tx up">
+    <p class="ln">שיעורים קצרים בעברית על שוק ההון, וסימולטור מסחר בכסף וירטואלי.</p>
+    <div class="badges">
+      <a href="https://apps.apple.com/il/app/id6797081307?pt=129081401&amp;ct=${ct}&amp;mt=8"><img src="/app-store-badge-he.svg" alt="להורדה מ-App Store" width="160" height="54" loading="lazy"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.simvy.app&amp;referrer=utm_source%3Dsimvy-site%26utm_medium%3Dweb%26utm_campaign%3D${ct}"><img src="/google-play-badge-he.png" alt="להורדה מ-Google Play" width="181" height="54" loading="lazy"></a>
     </div>
-    <img class="a-close__av" src="/img/av-pointing.webp" alt="" width="344" height="420" loading="lazy" decoding="async">
-  </div>
+    <p class="fine"><em>Simvy היא אפליקציית חינוך פיננסי. התכנים אינם ייעוץ השקעות ואינם תחליף לייעוץ אישי בידי בעל רישיון; המסחר באפליקציה מתבצע בכסף וירטואלי בלבד.</em></p>
+  </div></div>
+  ${pic('tent')}
 </section>
 `;
 
@@ -200,41 +203,35 @@ ${HEAD_COMMON(ep)}
 <meta property="article:published_time" content="${datePub}">
 <script type="application/ld+json">${ORG_LD}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<link rel="preload" href="/fonts/assistant-800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/guides.css">
 <link rel="stylesheet" href="/css/guides-series.css">
-  <script defer src="/t.js"></script>
+<script defer src="/t.js"></script>
 </head>
 ${HEADER}
 <main id="main">
-<section class="a-title" data-sc-act="flow">
-  <div class="wrap">
+<section class="eph"><div class="wrap">
+  <div>
     <p class="crumbs"><a href="/guides.html">מדריכים</a> · <a href="/guides/">${esc(series.series)}</a> · פרק <bdi>${ep.episode}</bdi> מתוך <bdi>${series.episodesTotal}</bdi></p>
     <h1>${bidi(ep.question)}</h1>
     <p class="lede">${ep.summary.map(bidi).join('<br>')}</p>
-    <p class="dateline">${esc(series.series)} · פרק <bdi>${ep.episode}</bdi> · ${published ? 'פורסם' : 'טיוטה, לפרסום ב-'}<time datetime="${datePub}">${heDate(datePub)}</time> · נכון ל-<time datetime="${dateMod}">${heDate(dateMod)}</time> · ${esc(series.disclaimer)}</p>
-  </div>
-</section>
-
-<section class="ep-reel" data-sc-act="flow">
-  <div class="wrap ep-reel__grid">
-    ${reelBlock(ep)}
-    <div class="ep-reel__side">
-      <p class="toc__h">מה יש בדף הזה</p>
+    <p class="dateline">${esc(series.series)} · פרק <bdi>${ep.episode}</bdi> · ${published ? 'פורסם ' : 'טיוטה, לפרסום ב-'}<time datetime="${datePub}">${heDate(datePub)}</time> · נכון ל-<time datetime="${dateMod}">${heDate(dateMod)}</time> · ${esc(series.disclaimer)}</p>
+    <div class="side">
+      <p class="side__h">מה יש בדף הזה</p>
       <p>הריל של פרק <bdi>${ep.episode}</bdi> באורך של כדקה, ולידו הסיכום בכתב: שלוש הנקודות של הפרק, התמלול, החברות שהוזכרו ולפי איזה תפקיד, והמקורות לכל מספר.</p>
-      <p class="ep-reel__fine">${esc(series.disclaimer)} אין כאן הערכה של חברה, מחיר או תחזית.</p>
+      <p>${esc(series.disclaimer)} אין כאן הערכה של חברה, מחיר או תחזית.</p>
     </div>
   </div>
-</section>
+  ${reelBlock(ep)}
+</div></section>
 
-<section class="read" data-sc-act="flow">
-  <div class="wrap read__grid">
+<section class="rd s"><div class="wrap rg">
     <nav class="toc" aria-label="בעמוד הזה">
       <p class="toc__h">בעמוד הזה</p>
       <ol>${toc.map(([id, h, g]) => `<li><a href="#${id}">${esc(h)}</a><p class="toc__gist" aria-hidden="true">${bidi(g)}</p></li>`).join('')}</ol>
     </nav>
-    <article class="article">
+    <article>
 ${ep.points.map((p, i) => `<section class="chap" id="s-${i + 1}" aria-labelledby="s-${i + 1}-h">
 <h2 id="s-${i + 1}-h">${bidi(p.h)}</h2>
 <p>${bidi(p.p)}</p>
@@ -254,21 +251,22 @@ ${ep.sources.map((s) => `<li>${bidi(s)}</li>`).join('\n')}
 <p>הדף נכון ל-<time datetime="${dateMod}">${heDate(dateMod)}</time>. מספרים על חברות נקובות מובאים בדיעבד ועם תאריך, כפי שנאמרו בפרק.</p>
 </section>
     </article>
-  </div>
-</section>
+</div></section>
 
-<section class="more" data-sc-act="flow">
-  <div class="wrap">
-    <h2 class="more__h">${esc(cta.k)}</h2>
-    <p class="more__lead">${bidi(ep.ctaLead)}</p>
-    <a class="next" href="${attr(cta.href)}${cta.href.startsWith('http') ? '' : ''}">
-      <span class="next__k">${esc(cta.go)}</span>
-      <span class="next__t">${bidi(cta.t)}</span>
-      <span class="next__d">${bidi(cta.d)}</span>
+<section class="nxt e">
+  ${pic(['road', 'net', 'city', 'bridge', 'stairs'][ep.episode % 5], { pos: ['15% 50%', '70% 50%', '18% 50%', '20% 50%', '30% 50%'][ep.episode % 5] })}
+  <div class="ntx"><h2>${esc(cta.k)}</h2>
+    <p class="lead">${bidi(ep.ctaLead)}</p>
+    <a class="next" href="${attr(cta.href)}">
+      <span class="k">${esc(cta.go)}</span>
+      <b>${bidi(cta.t)}</b>
+      <span>${bidi(cta.d)}</span>
     </a>
-    ${ep.next && ep.next.slug ? `<p class="more__also">הפרק הבא: <a href="/guides/${attr(ep.next.slug)}.html">${bidi(ep.next.title)}</a></p>` : (ep.next ? `<p class="more__also">הפרק הבא: ${bidi(ep.next.title)} (עולה בהמשך)</p>` : '')}
-    ${ep.prev && ep.prev.slug ? `<p class="more__also">הפרק הקודם: <a href="/guides/${attr(ep.prev.slug)}.html">${bidi(ep.prev.title)}</a></p>` : ''}
-    <p class="more__gl"><a href="/guides/">כל הפרקים של ${esc(series.series)}</a> · <a href="/glossary.html">מילון המונחים</a></p>
+    <div class="more2">
+    ${ep.next && ep.next.slug ? `<p>הפרק הבא: <a href="/guides/${attr(ep.next.slug)}.html">${bidi(ep.next.title)}</a></p>` : (ep.next ? `<p>הפרק הבא: ${bidi(ep.next.title)} (עולה בהמשך)</p>` : '')}
+    ${ep.prev && ep.prev.slug ? `<p>הפרק הקודם: <a href="/guides/${attr(ep.prev.slug)}.html">${bidi(ep.prev.title)}</a></p>` : ''}
+    <p><a href="/guides/">כל הפרקים של ${esc(series.series)}</a> · <a href="/glossary.html">מילון המונחים</a></p>
+    </div>
   </div>
 </section>
 
@@ -295,14 +293,14 @@ function buildIndex(pubs) {
       ] },
     ],
   };
-  const items = pubs.length ? pubs.map((ep) => `      <li>
-        <a href="/guides/${attr(ep.slug)}.html">
-          <span class="guides__k">פרק <bdi>${ep.episode}</bdi> · ${heDate(ep.datePublished)}</span>
-          <h2>${bidi(ep.question)}</h2>
-          <p>${bidi(ep.summary[0])}</p>
-          <span class="shelf__go">לקריאת המדריך</span>
-        </a>
-      </li>`).join('\n') : `      <li class="guides__empty">הפרק הראשון עולה בקרוב.</li>`;
+  const GROUND = ['m', 't', 'e', 's']; // הצבעים מתחלפים מפרק לפרק
+  const items = pubs.length ? pubs.map((ep, i) => `  <li class="${GROUND[i % 4]}" style="--i:${i}"><a class="wrap" href="/guides/${attr(ep.slug)}.html">
+    <span class="nn" aria-hidden="true">${ep.episode}</span>
+    <div><p class="k">פרק <bdi>${ep.episode}</bdi> · ${heDate(ep.datePublished)}</p>
+      <h2>${bidi(ep.question)}</h2>
+      <p class="q">${bidi(ep.summary[0])}</p>
+      <span class="more">לקריאת המדריך <span aria-hidden="true">←</span></span></div>
+  </a></li>`).join('\n') : `  <li class="s"><p class="wrap">הפרק הראשון עולה בקרוב.</p></li>`;
 
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -322,30 +320,29 @@ ${HEAD_COMMON()}
 <meta property="og:locale" content="he_IL">
 <script type="application/ld+json">${ORG_LD}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<link rel="preload" href="/fonts/assistant-800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/guides.css">
 <link rel="stylesheet" href="/css/guides-series.css">
-  <script defer src="/t.js"></script>
+<script defer src="/t.js"></script>
 </head>
 ${HEADER}
 <main id="main">
-<section class="a-title a-title--hub" data-sc-act="flow">
-  <div class="wrap">
+<section class="wh wh--half" style="--o:0% 50%">
+  ${pic('robot', { cls: 'bg', first: true })}
+  <div class="wrap"><div class="tx">
     <p class="crumbs"><a href="/guides.html">מדריכים</a></p>
     <h1>${esc(series.indexTitle)}</h1>
     <p class="lede">${bidi(series.indexDescription)}</p>
-  </div>
+  </div></div>
 </section>
 
-<section class="g-list" data-sc-act="flow">
-  <div class="wrap">
-    <ol class="guides">
+<ol class="lay">
 ${items}
-    </ol>
-    <p class="more__gl">${pubs.length} מתוך <bdi>${series.episodesTotal}</bdi> פרקים באוויר. הדף מתעדכן עם כל פרק שעולה. <a href="/guides.html">שאר המדריכים</a> · <a href="/glossary.html">מילון המונחים</a></p>
-  </div>
-</section>
+</ol>
+<section class="sec d"><div class="wrap">
+  <p class="sp txt">${pubs.length} מתוך <bdi>${series.episodesTotal}</bdi> פרקים באוויר. הדף מתעדכן עם כל פרק שעולה. <a href="/guides.html">שאר המדריכים</a> · <a href="/glossary.html">מילון המונחים</a></p>
+</div></section>
 
 ${CLOSE('site-guides-btc-index')}</main>
 
